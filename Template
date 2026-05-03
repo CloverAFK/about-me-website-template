@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>About Me Template</title>
+
+<style>
+    body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        background: #0f172a;
+        color: #e2e8f0;
+    }
+
+    /* HEADER */
+    header {
+        width: 100%;
+        background: #1e293b;
+        padding: 25px;
+        text-align: center;
+        font-size: 32px;
+        font-weight: bold;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.4);
+    }
+
+    /* GRID LAYOUT */
+    .container {
+        display: grid;
+        grid-template-columns: 2fr 1fr;
+        gap: 20px;
+        padding: 30px;
+    }
+
+    /* BOXES */
+    .box {
+        background: #1e293b;
+        padding: 20px;
+        border-radius: 16px;
+        box-shadow: 0 0 12px rgba(0,0,0,0.3);
+    }
+
+    .about {
+        min-height: 300px;
+    }
+
+    .side {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    h2 {
+        margin-top: 0;
+        color: #38bdf8;
+    }
+
+    a {
+        color: #38bdf8;
+        text-decoration: none;
+    }
+
+    a:hover {
+        text-decoration: underline;
+    }
+
+    .hidden {
+        display: none;
+    }
+</style>
+</head>
+
+<body>
+
+<header id="nameHeader">Your Name</header>
+
+<div class="container">
+
+    <!-- ABOUT ME -->
+    <div class="box about">
+        <h2>About Me</h2>
+        <p id="aboutText"></p>
+    </div>
+
+    <!-- SIDE BOXES -->
+    <div class="side">
+
+        <!-- LINKS -->
+        <div class="box">
+            <h2>Links</h2>
+            <ul id="linksList"></ul>
+        </div>
+
+        <!-- CONTACT (HIDDEN IF EMPTY) -->
+        <div class="box hidden" id="contactBox">
+            <h2>Contact</h2>
+            <p id="contactText"></p>
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+/* =========================
+   CONFIG - EDIT THIS PART
+========================= */
+
+const CONFIG = {
+    name: "Your Name",
+
+    about: "Write about yourself here. Talk about what you do, what you like, or anything else.",
+
+    links: [
+        { name: "YouTube", url: "https://youtube.com" },
+        { name: "Newgrounds", url: "https://newgrounds.com" }
+    ],
+
+    contact: "youremail@example.com" 
+    // leave as "" to hide the contact box
+};
+
+/* =========================
+   DO NOT TOUCH BELOW
+========================= */
+
+// Set name
+document.getElementById("nameHeader").textContent = CONFIG.name;
+
+// Set about
+document.getElementById("aboutText").textContent = CONFIG.about;
+
+// Set links
+const linksList = document.getElementById("linksList");
+CONFIG.links.forEach(link => {
+    const li = document.createElement("li");
+    const a = document.createElement("a");
+    a.href = link.url;
+    a.textContent = link.name;
+    a.target = "_blank";
+    li.appendChild(a);
+    linksList.appendChild(li);
+});
+
+// Handle contact (only show if filled)
+if (CONFIG.contact && CONFIG.contact.trim() !== "") {
+    document.getElementById("contactBox").classList.remove("hidden");
+    document.getElementById("contactText").textContent = CONFIG.contact;
+}
+</script>
+
+</body>
+</html>
